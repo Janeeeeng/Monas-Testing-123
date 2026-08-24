@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Peptides 抗老护理｜专业熟龄肌修护｜首次体验 RM399 - Monas Aesthetic</title>
+  <meta name="robots" content="index,follow">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --warm-ivory: #fbf5ee;
+      --soft-blush: #f6e6e8;
+      --dusty-rose: #c98f9f;
+      --deep-burgundy: #5c1f33;
+      --champagne-gold: #d8b67b;
+      --rose-pink: #d78fa3;
+      --ink-brown: #3c2b2f;
+      --muted-mauve: #8f6d72;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--warm-ivory);
+      color: #352a2c;
+      font-family: "Inter", sans-serif;
+      line-height: 1.7;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display { font-family: "Cormorant Garamond", serif; }
+    .font-body { font-family: "Inter", sans-serif; }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+    }
+
+    .shadow-soft { box-shadow: 0 20px 60px rgba(92, 31, 51, 0.08); }
+    .shadow-card { box-shadow: 0 12px 30px rgba(92, 31, 51, 0.08); }
+    .ring-gold { box-shadow: 0 0 0 1px rgba(216, 182, 123, 0.32) inset; }
+
+    .section-wrap {
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* FAQ accordion styling */
+    .faq-content {
+      display: none;
+      border-top: 1px solid #e8d1d6;
+      padding: 1.25rem 1.5rem;
+      color: #655255;
+    }
+    .faq-item.active .faq-content { display: block; }
+    .faq-item.active .faq-plus { transform: rotate(45deg); }
+
+    /* Sticky WhatsApp button */
+    .sticky-whatsapp-button {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: #25d366;
+      color: white;
+      padding: 0.85rem 1.35rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .sticky-whatsapp-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(37, 211, 102, 0.45);
+    }
+
+    /* Table styling for Offer package */
+    .package-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 0.5rem;
+    }
+    .package-table tr {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      transition: background 0.2s;
+    }
+    .package-table td {
+      padding: 0.85rem 1.25rem;
+    }
+    .package-table td:first-child {
+      border-top-left-radius: 12px;
+      border-bottom-left-radius: 12px;
+    }
+    .package-table td:last-child {
+      border-top-right-radius: 12px;
+      border-bottom-right-radius: 12px;
+      text-align: right;
+      font-weight: 700;
+      color: var(--champagne-gold);
+      white-space: nowrap;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 0.75rem 1rem;
+      }
+      .main-navigation {
+        gap: 1rem;
+        font-size: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero-container {
+        grid-template-columns: 1fr;
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+        gap: 2rem;
+      }
+      .hero-heading {
+        font-size: 32px !important;
+        line-height: 1.2 !important;
+      }
+      .hero-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+      }
+      .stat-card {
+        padding: 0.75rem 0.5rem;
+        text-align: center;
+      }
+      .stat-value {
+        font-size: 22px !important;
+      }
+      .stat-label {
+        font-size: 11px !important;
+      }
+      .trust-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      .trust-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(216,182,123,.18);
+        padding: 1rem;
+      }
+      .pain-grid, .benefits-grid, .process-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .about-container {
+        grid-template-columns: 1fr !important;
+        gap: 2rem;
+      }
+      .expert-card {
+        grid-template-columns: 1fr !important;
+      }
+      .testimonials-layout {
+        grid-template-columns: 1fr !important;
+      }
+      .offer-container {
+        grid-template-columns: 1fr !important;
+        padding: 3rem 1.25rem !important;
+      }
+      .footer-container {
+        grid-template-columns: 1fr !important;
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+<body class="cls-6njuyw">
+
+  <div id="ixa9b" class="page-shell">
+    
+    <header id="im82f" class="header sticky top-0 z-40 bg-[#fbf5ee]/95 backdrop-blur-md border-b border-[#e6dacd]">
+      <div id="imud4" class="section-wrap header-container flex items-center justify-between px-6 py-4">
+        <a href="#" class="brand-link flex items-center gap-3">
+          <img src="https://cdn.grapesjs.com/workspaces/cmt3umsom4ik09mn5secd1xa0/assets/9be05baa-3808-440e-a139-0eb82899204c__geminigeneratedimagell7k1dll7k1dll7k-removebg-preview.png" id="i9d0zj" class="h-12 w-auto object-contain" alt="Monas Aesthetic Logo"/>
+          <div id="itf6b" class="brand-text flex flex-col">
+            <span id="iwxbn-3" class="font-display brand-title text-2xl font-bold text-[#352227]">Monas Aesthetic</span>
+            <span id="i5p0v" class="brand-subtitle text-[10px] tracking-widest text-[#8f6d72] uppercase">专业熟龄肌抗老护理</span>
+          </div>
+        </a>
+        <nav id="isdbg" class="main-navigation flex items-center gap-6 text-sm font-medium text-[#5b4448]">
+          <a href="#ippohk-2" class="nav-link hover:text-[#c98f9f] transition-colors">疗程优势</a>
+          <a href="#process" class="nav-link hover:text-[#c98f9f] transition-colors">护理流程</a>
+          <a href="#benefits-2" class="nav-link hover:text-[#c98f9f] transition-colors">专家介绍</a>
+          <a href="#faq" class="nav-link hover:text-[#c98f9f] transition-colors">常见问题</a>
+        </nav>
+        <a href="#ipvs67" class="header-cta bg-[#5c1f33] text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-[#7a2843] transition-all duration-200 shadow-md flex items-center gap-2">
+          抢订 RM399 体验 →
+        </a>
+      </div>
+    </header>
+
+    <main id="ireqg">
+      <section id="irekp" class="hero-section relative overflow-hidden bg-gradient-to-br from-[#fdf7f0] via-[#fbf3ec] to-[#f5e6ea]">
+        <div class="hero-glow absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#c98f9f]/20 blur-3xl pointer-events-none"></div>
+        
+        <div id="iggxk" class="section-wrap hero-container grid grid-cols-1 md:grid-cols-2 items-center gap-10 px-6 py-12 md:py-20">
+          <div id="i1fwh" class="hero-content flex flex-col gap-6">
+            <div id="inpqv" class="hero-eyebrow inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#e3c9d0] bg-white/80 text-xs font-semibold tracking-wider text-[#996574] uppercase w-fit">
+              <span class="eyebrow-dot w-2 h-2 rounded-full bg-[#c98f9f]"></span>
+              非手术熟龄肌抗老护理
+            </div>
+            
+            <div id="iql8g" class="hero-text-group flex flex-col gap-3">
+              <h1 class="hero-heading font-display text-4xl md:text-5xl font-bold text-[#2b1a1d] leading-tight">
+                激活肌肤胶原蛋白 • 抚平细纹<br/>
+                <span class="text-[#5c1f33]">提升紧致 • 重拾年轻光采</span>
+              </h1>
+              
+              <div class="hero-description text-base md:text-lg text-[#5f4a4e] space-y-2 mt-2">
+                <p class="font-bold text-[#5c1f33]">无需开刀｜无需注射｜无需恢复期</p>
+                <p>MONAS AESTHETIC 采用 <b class="text-[#5c1f33]">Peptides Active Technology</b>，结合专业美容仪器，将活性肽成分精准导入肌肤，帮助唤醒肌肤自身胶原蛋白生成能力，以温和、自然的方式改善细纹、松弛及老化问题。</p>
+                <p class="text-sm italic text-[#8f6d72]">由拥有近 20 年经验美容总监亲自操作，为每一位顾客打造专属抗衰方案。</p>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a href="https://wa.me/60167314519?text=您好，我想预约%20RM399%20Peptides%20首次体验" target="_blank" class="primary-cta inline-flex items-center justify-center gap-3 bg-[#5c1f33] text-white px-6 py-3.5 rounded-full text-base font-semibold hover:bg-[#7a2843] transition-all shadow-lg hover:shadow-xl w-full sm:w-auto text-center">
+                <img src="https://api.iconify.design/lucide-phone-call.svg?color=white" class="w-5 h-5" alt="Phone Icon"/>
+                立即预约 VIP 首次体验 RM399 <span class="text-xs bg-[#d8b67b] text-[#3c2b2f] px-2 py-0.5 rounded-md ml-1 font-normal">总价值 RM1,129</span>
+              </a>
+            </div>
+
+            <div id="ip1urif" class="hero-stats grid grid-cols-3 gap-3 pt-4">
+              <div class="stat-card border border-[#eadbdf] bg-white/90 p-3 md:p-4 rounded-2xl shadow-sm text-center">
+                <div class="font-display stat-value text-2xl md:text-3xl font-bold text-[#5c1f33]">20+</div>
+                <div class="stat-label text-xs text-[#6a5558] mt-1">年肌肤护理经验</div>
+              </div>
+              <div class="stat-card border border-[#eadbdf] bg-white/90 p-3 md:p-4 rounded-2xl shadow-sm text-center">
+                <div class="font-display stat-value text-2xl md:text-3xl font-bold text-[#5c1f33]">1:1</div>
+                <div class="stat-label text-xs text-[#6a5558] mt-1">亲自评估与操作</div>
+              </div>
+              <div class="stat-card border border-[#eadbdf] bg-white/90 p-3 md:p-4 rounded-2xl shadow-sm text-center">
+                <div class="font-display stat-value text-2xl md:text-3xl font-bold text-[#5c1f33]">30+</div>
+                <div class="stat-label text-xs text-[#6a5558] mt-1">女性抗衰首选</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="i4vrj" class="hero-media relative flex justify-center">
+            <div class="relative w-full max-w-md">
+              <img src="https://cdn.grapesjs.com/workspaces/cmt3umsom4ik09mn5secd1xa0/assets/a378f979-2710-458c-9c61-a5aa8466ca98__d4a37743-159d-4f50-8db0-c7ec55186c31-photoroom.png" id="icfx7w" class="w-full h-auto object-contain drop-shadow-xl rounded-2xl" alt="Monas Treatment Model"/>
+              
+              <div class="hero-floating-card absolute -bottom-4 left-2 sm:-left-6 glass border border-[#e1bfc7] p-4 rounded-2xl shadow-lg max-w-[240px]">
+                <div class="floating-label text-[10px] font-semibold tracking-wider text-[#996574] uppercase mb-2">成熟肌重点改善</div>
+                <div class="floating-list text-xs space-y-1.5 text-[#4f3d40]">
+                  <div class="floating-item flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#c98f9f]"></span>细纹与表情纹</div>
+                  <div class="floating-item flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#c98f9f]"></span>松弛与轮廓下垂</div>
+                  <div class="floating-item flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#c98f9f]"></span>暗沉与缺水粗糙</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ibl6b" class="trust-bar bg-[#5c1f33] text-white py-6 border-y border-[#7a505c]">
+        <div id="iz1mk" class="section-wrap trust-container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 px-6">
+          <div class="trust-item flex items-center gap-4 p-3 border-b md:border-b-0 md:border-r border-[#d8b67b]/20">
+            <img src="https://api.iconify.design/lucide-award.svg?color=%23d8b67b" class="w-8 h-8 flex-shrink-0" alt="Award"/>
+            <div class="trust-content">
+              <div class="trust-title font-semibold text-[#f5e2c1] text-sm">近 20 年经验</div>
+              <div class="trust-text text-xs text-[#ebd9d1]">熟龄肌护理更重视判断与细节</div>
+            </div>
+          </div>
+          <div class="trust-item flex items-center gap-4 p-3 border-b md:border-b-0 md:border-r border-[#d8b67b]/20">
+            <img src="https://api.iconify.design/lucide-shield-check.svg?color=%23d8b67b" class="w-8 h-8 flex-shrink-0" alt="Shield"/>
+            <div class="trust-content">
+              <div class="trust-title font-semibold text-[#f5e2c1] text-sm">非手术护理</div>
+              <div class="trust-text text-xs text-[#ebd9d1]">温和修护，适合希望自然抗老的人群</div>
+            </div>
+          </div>
+          <div class="trust-item flex items-center gap-4 p-3 border-b md:border-b-0 md:border-r border-[#d8b67b]/20">
+            <img src="https://api.iconify.design/lucide-user-round-check.svg?color=%23d8b67b" class="w-8 h-8 flex-shrink-0" alt="User"/>
+            <div class="trust-content">
+              <div class="trust-title font-semibold text-[#f5e2c1] text-sm">护理师亲自操作</div>
+              <div class="trust-text text-xs text-[#ebd9d1]">不是流水线式护理，而是针对性处理</div>
+            </div>
+          </div>
+          <div class="trust-item flex items-center gap-4 p-3">
+            <img src="https://api.iconify.design/lucide-sparkles.svg?color=%23d8b67b" class="w-8 h-8 flex-shrink-0" alt="Sparkles"/>
+            <div class="trust-content">
+              <div class="trust-title font-semibold text-[#f5e2c1] text-sm">适合熟龄肌</div>
+              <div class="trust-text text-xs text-[#ebd9d1]">聚焦松弛、细纹、暗沉与屏障脆弱</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="i3rgk5" class="pain-points-section px-6 py-16 bg-[#fbf5ee]">
+        <div class="section-wrap">
+          <div class="section-header text-center max-w-3xl mx-auto mb-12 flex flex-col gap-3">
+            <div class="section-eyebrow border border-[#e6d8ca] bg-[#fffaf6] text-[#8f6d72] text-xs font-semibold px-4 py-1 rounded-full uppercase tracking-widest w-fit mx-auto">
+              熟龄肌常见困扰
+            </div>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-[#2f2023]">
+              迈入 30 岁后，你的肌肤是否也有这些 “警号” ？
+            </h2>
+            <p class="section-description text-base text-[#655255]">
+              如果保养品越来越多，但镜子里的状态仍然 <b class="text-[#5c1f33]">显得疲惫、松垮、缺乏光泽</b>，通常代表肌肤需要更深层、更系统的护理方式。
+            </p>
+          </div>
+
+          <div class="pain-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="pain-card bg-white p-6 rounded-2xl border border-[#eadfd5] shadow-card ring-gold">
+              <img src="https://api.iconify.design/lucide-waves.svg?color=%237a1f36" class="w-8 h-8 mb-4" alt="Icon"/>
+              <h3 class="pain-title text-xl font-bold text-[#5c1f33] mb-2">细纹越来越明显</h3>
+              <p class="pain-text text-sm text-[#655255]"><b>眼周、法令纹、嘴角与额头纹路加深</b>，上妆后更容易卡粉显纹。</p>
+            </div>
+            <div class="pain-card bg-white p-6 rounded-2xl border border-[#eadfd5] shadow-card ring-gold">
+              <img src="https://api.iconify.design/lucide-chevrons-down.svg?color=%237a1f36" class="w-8 h-8 mb-4" alt="Icon"/>
+              <h3 class="pain-title text-xl font-bold text-[#5c1f33] mb-2">轮廓线条松弛</h3>
+              <p class="pain-text text-sm text-[#655255]"><b>双颊失去支撑感，下颌线模糊，</b>整体显得疲惫没有精神。</p>
+            </div>
+            <div class="pain-card bg-white p-6 rounded-2xl border border-[#eadfd5] shadow-card ring-gold">
+              <img src="https://api.iconify.design/lucide-sun-medium.svg?color=%237a1f36" class="w-8 h-8 mb-4" alt="Icon"/>
+              <h3 class="pain-title text-xl font-bold text-[#5c1f33] mb-2">肌肤暗沉无光</h3>
+              <p class="pain-text text-sm text-[#655255]"><b>肤色不均、光泽感下降，</b>整个人看起来比实际年龄更显老。</p>
+            </div>
+            <div class="pain-card bg-white p-6 rounded-2xl border border-[#eadfd5] shadow-card ring-gold">
+              <img src="https://api.iconify.design/lucide-droplets.svg?color=%237a1f36" class="w-8 h-8 mb-4" alt="Icon"/>
+              <h3 class="pain-title text-xl font-bold text-[#5c1f33] mb-2">干燥缺水粗糙</h3>
+              <p class="pain-text text-sm text-[#655255]"><b>屏障状态下降，肌肤摸起来干、紧、粗，</b>保养品吸收也变差。</p>
+            </div>
+            <div class="pain-card bg-white p-6 rounded-2xl border border-[#eadfd5] shadow-card ring-gold">
+              <img src="https://api.iconify.design/lucide-circle-gauge.svg?color=%237a1f36" class="w-8 h-8 mb-4" alt="Icon"/>
+              <h3 class="pain-title text-xl font-bold text-[#5c1f33] mb-2">肤质开始不稳定</h3>
+              <p class="pain-text text-sm text-[#655255]"><b>敏感泛红、干痒或局部粗糙反复出现，</b>肌肤耐受力下降。</p>
+            </div>
+            <div class="pain-card bg-white p-6 rounded-2xl border border-[#eadfd5] shadow-card ring-gold">
+              <img src="https://api.iconify.design/lucide-scan-face.svg?color=%237a1f36" class="w-8 h-8 mb-4" alt="Icon"/>
+              <h3 class="pain-title text-xl font-bold text-[#5c1f33] mb-2">单靠护肤品效果有限</h3>
+              <p class="pain-text text-sm text-[#655255]"><b>日常保养可以维持，</b>但难以针对肌底老化问题做更集中改善。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ijqn5b-3" class="about-treatment-section bg-[#f6e6e8] py-16 px-6">
+        <div class="section-wrap about-container grid grid-cols-1 md:grid-cols-2 items-center gap-10">
+          <div class="about-media flex justify-center relative order-1 md:order-2">
+            <img src="https://cdn.grapesjs.com/workspaces/cmt3umsom4ik09mn5secd1xa0/assets/d1a6bd42-2245-4874-9ea7-4de718b4c992__a753fec2-0bc4-4879-8e65-1be1e974aa18-photoroom.png" class="max-w-md w-full h-auto object-contain rounded-2xl shadow-lg" alt="Peptides Treatment"/>
+          </div>
+
+          <div class="about-content flex flex-col gap-6 order-2 md:order-1">
+            <div class="about-eyebrow border border-[#e3c9d0] bg-[#fff8f9] text-[#996574] text-xs font-semibold px-4 py-1 rounded-full uppercase tracking-widest w-fit">
+              什么是 Peptides Treatment
+            </div>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-[#2f2023]">
+              小分子 · 大能量 · 肌肤年轻的密码
+            </h2>
+            <div class="about-description text-base text-[#655255] space-y-3">
+              <p>Peptides（肽）是由氨基酸组成的小分子链，透过专业美容仪器，将活性肽精准导入肌肤，帮助唤醒肌肤自身修护能力，促进胶原蛋白自然生成。</p>
+              <p class="font-bold text-[#5c1f33] bg-white/60 p-3 rounded-lg border border-[#e8d1d6]">
+                不是填充 · 不是注射 · 而是让肌肤重新恢复年轻时的运作能力。
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+              <div class="about-point flex items-center gap-3 bg-white/80 p-3.5 rounded-xl border border-[#e8d1d6]">
+                <span class="w-6 h-6 rounded-full bg-[#c98f9f] text-white flex items-center justify-center text-xs flex-shrink-0">✔</span>
+                <span class="font-semibold text-sm text-[#342528]">激活胶原蛋白再生</span>
+              </div>
+              <div class="about-point flex items-center gap-3 bg-white/80 p-3.5 rounded-xl border border-[#e8d1d6]">
+                <span class="w-6 h-6 rounded-full bg-[#c98f9f] text-white flex items-center justify-center text-xs flex-shrink-0">✔</span>
+                <span class="font-semibold text-sm text-[#342528]">改善肌肤自我修复能力</span>
+              </div>
+              <div class="about-point flex items-center gap-3 bg-white/80 p-3.5 rounded-xl border border-[#e8d1d6]">
+                <span class="w-6 h-6 rounded-full bg-[#c98f9f] text-white flex items-center justify-center text-xs flex-shrink-0">✔</span>
+                <span class="font-semibold text-sm text-[#342528]">提升肌肤紧致度与弹性</span>
+              </div>
+              <div class="about-point flex items-center gap-3 bg-white/80 p-3.5 rounded-xl border border-[#e8d1d6]">
+                <span class="w-6 h-6 rounded-full bg-[#c98f9f] text-white flex items-center justify-center text-xs flex-shrink-0">✔</span>
+                <span class="font-semibold text-sm text-[#342528]">抚平面部细纹与干纹</span>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a href="#ipvs67" class="about-cta inline-flex items-center gap-3 bg-[#5c1f33] text-white px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-[#7a2843] transition-all shadow-md">
+                <img src="https://api.iconify.design/lucide-phone-call.svg?color=white" class="w-4 h-4" alt="Phone"/>
+                立即预约 VIP 首次体验 RM399（总价值 RM1,129）
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="benefits-2-3" class="benefits-section bg-[#5c1f33] text-white py-16 px-6">
+        <div class="section-wrap">
+          <div class="section-header text-center max-w-3xl mx-auto mb-12 flex flex-col gap-3">
+            <div class="section-eyebrow border border-[#d8b67b]/30 bg-white/10 text-[#f5e2c1] text-xs font-semibold px-4 py-1 rounded-full uppercase tracking-widest w-fit mx-auto">
+              为什么选择我们
+            </div>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-white">
+              一次护理，改善多种肌肤问题
+            </h2>
+            <p class="text-sm md:text-base text-[#e9d6d9]">
+              专为 30+ 女性定制的高能唤醒，精准击退 8 大老化征兆
+            </p>
+          </div>
+
+          <div class="benefits-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="benefit-card bg-white/10 p-6 rounded-2xl border border-[#d8b67b]/30 hover:border-[#d8b67b] transition-all text-center flex flex-col items-center justify-center">
+              <span class="w-8 h-8 rounded-full bg-[#d8b67b]/20 border border-[#d8b67b] text-[#d8b67b] flex items-center justify-center font-bold text-sm mb-3">✔</span>
+              <h3 class="benefit-title text-lg font-bold text-[#fff3ec]">Fine Lines</h3>
+              <p class="text-xs font-normal text-[#e9d6d9] mt-1">眼周及嘴角细纹</p>
+            </div>
+            <div class="benefit-card bg-white/10 p-6 rounded-2xl border border-[#d8b67b]/30 hover:border-[#d8b67b] transition-all text-center flex flex-col items-center justify-center">
+              <span class="w-8 h-8 rounded-full bg-[#d8b67b]/20 border border-[#d8b67b] text-[#d8b67b] flex items-center justify-center font-bold text-sm mb-3">✔</span>
+              <h3 class="benefit-title text-lg font-bold text-[#fff3ec]">Wrinkles</h3>
+              <p class="text-xs font-normal text-[#e9d6d9] mt-1">静态深层法令纹</p>
+            </div>
+            <div class="benefit-card bg-white/10 p-6 rounded-2xl border border-[#d8b67b]/30 hover:border-[#d8b67b] transition-all text-center flex flex-col items-center justify-center">
+              <span class="w-8 h-8 rounded-full bg-[#d8b67b]/20 border border-[#d8b67b] text-[#d8b67b] flex items-center justify-center font-bold text-sm mb-3">✔</span>
+              <h3 class="benefit-title text-lg font-bold text-[#fff3ec]">Sagging Skin</h3>
+              <p class="text-xs font-normal text-[#e9d6d9] mt-1">苹果肌与面部松弛</p>
+            </div>
+            <div class="benefit-card bg-white/10 p-6 rounded-2xl border border-[#d8b67b]/30 hover:border-[#d8b67b] transition-all text-center flex flex-col items-center justify-center">
+              <span class="w-8 h-8 rounded-full bg-[#d8b67b]/20 border border-[#d8b67b] text-[#d8b67b] flex items-center justify-center font-bold text-sm mb-3">✔</span>
+              <h3 class="benefit-title text-lg font-bold text-[#fff3ec]">Dull Skin</h3>
+              <p class="text-xs font-normal text-[#e9d6d9] mt-1">皮肤暗沉无光泽</p>
+            </div>
+            <div class="benefit-card bg-white/10 p-6 rounded-2xl border border-[#d8b67b]/30 hover:border-[#d8b67b] transition-all text-center flex flex-col items-center justify-center">
+              <span class="w-8 h-8 rounded-full bg-[#d8b67b]/20 border border-[#d8b67b] text-[#d8b67b] flex items-center justify-center font-bold text-sm mb-3">✔</span>
+              <h3 class="benefit-title text-lg font-bold text-[#fff3ec]">Enlarged Pores</h3>
+              <p class="text-xs font-normal text-[#e9d6d9] mt-1">毛孔粗大松弛</p>
+            </div>
+            <div class="benefit-card bg-white/10 p-6 rounded-2xl border border-[#d8b67b]/30 hover:border-[#d8b67b] transition-all text-center flex flex-col items-center justify-center">
+              <span class="w-8 h-8 rounded-full bg-[#d8b67b]/20 border border-[#d8b67b] text-[#d8b67b] flex items-center justify-center font-bold text-sm mb-3">✔</span>
+              <h3 class="benefit-title text-lg font-bold text-[#fff3ec]">Dry Skin</h3>
+              <p class="text-xs font-normal text-[#e9d6d9] mt-1">深层干燥缺水缺油</p>
+            </div>
+            <div class="benefit-card bg-white/10 p-6 rounded-2xl border border-[#d8b67b]/30 hover:border-[#d8b67b] transition-all text-center flex flex-col items-center justify-center">
+              <span class="w-8 h-8 rounded-full bg-[#d8b67b]/20 border border-[#d8b67b] text-[#d8b67b] flex items-center justify-center font-bold text-sm mb-3">✔</span>
+              <h3 class="benefit-title text-lg font-bold text-[#fff3ec]">Uneven Texture</h3>
+              <p class="text-xs font-normal text-[#e9d6d9] mt-1">肤质粗糙不平整</p>
+            </div>
+            <div class="benefit-card bg-white/10 p-6 rounded-2xl border border-[#d8b67b]/30 hover:border-[#d8b67b] transition-all text-center flex flex-col items-center justify-center">
+              <span class="w-8 h-8 rounded-full bg-[#d8b67b]/20 border border-[#d8b67b] text-[#d8b67b] flex items-center justify-center font-bold text-sm mb-3">✔</span>
+              <h3 class="benefit-title text-lg font-bold text-[#fff3ec]">Loss of Elasticity</h3>
+              <p class="text-xs font-normal text-[#e9d6d9] mt-1">胶原流失缺乏弹性</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="process" class="process-section py-16 px-6 bg-[#fbf5ee]">
+        <div class="section-wrap">
+          <div class="process-header text-center max-w-3xl mx-auto mb-12 flex flex-col gap-3">
+            <div class="process-eyebrow border border-[#e6d8ca] bg-[#fffaf6] text-[#8f6d72] text-xs font-semibold px-4 py-1 rounded-full uppercase tracking-widest w-fit mx-auto">
+              护理流程
+            </div>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-[#2f2023]">
+              MONAS 4 步奢华肽细胞抗衰流程
+            </h2>
+            <p class="process-description text-base text-[#655255]">
+              严谨无菌工序，结合仪器精准导入，打造极致无痛舒适的焕活体验
+            </p>
+          </div>
+
+          <div class="process-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="process-card bg-white p-6 rounded-2xl border border-[#eadfd5] shadow-sm flex flex-col h-full">
+              <div class="process-number w-12 h-12 rounded-full bg-[#5c1f33] text-[#f5e2c1] border border-[#d8b67b] flex items-center justify-center font-bold text-sm mb-4 shrink-0">
+                STEP 1
+              </div>
+              <div class="min-h-[3.5rem] flex flex-col justify-start mb-2">
+                <h3 class="process-title text-base md:text-lg font-bold text-[#342528] leading-tight">Deep Cleansing</h3>
+                <p class="text-sm font-semibold text-[#5c1f33] mt-0.5">深层净透清洁</p>
+              </div>
+              <p class="process-text text-xs text-[#655255] leading-relaxed mt-auto">彻底去垢与清理老废角质，打通毛孔吸收通道，为后续高能营养打好底子。</p>
+            </div>
+
+            <div class="process-card bg-white p-6 rounded-2xl border border-[#eadfd5] shadow-sm flex flex-col h-full">
+              <div class="process-number w-12 h-12 rounded-full bg-[#5c1f33] text-[#f5e2c1] border border-[#d8b67b] flex items-center justify-center font-bold text-sm mb-4 shrink-0">
+                STEP 2
+              </div>
+              <div class="min-h-[3.5rem] flex flex-col justify-start mb-2">
+                <h3 class="process-title text-base md:text-lg font-bold text-[#342528] leading-tight">Deep Disinfection</h3>
+                <p class="text-sm font-semibold text-[#5c1f33] mt-0.5">深层无菌净化</p>
+              </div>
+              <p class="process-text text-xs text-[#655255] leading-relaxed mt-auto">高标准专业级皮肤净化，消灭有害菌群，打造安全无菌的高能底层吸收环境。</p>
+            </div>
+
+            <div class="process-card bg-white p-6 rounded-2xl border border-[#eadfd5] shadow-sm flex flex-col h-full">
+              <div class="process-number w-12 h-12 rounded-full bg-[#5c1f33] text-[#f5e2c1] border border-[#d8b67b] flex items-center justify-center font-bold text-sm mb-4 shrink-0">
+                STEP 3
+              </div>
+              <div class="min-h-[3.5rem] flex flex-col justify-start mb-2">
+                <h3 class="process-title text-base md:text-lg font-bold text-[#342528] leading-tight">Peptides Treatment</h3>
+                <p class="text-sm font-semibold text-[#5c1f33] mt-0.5">肽细胞高能抗衰导入</p>
+              </div>
+              <p class="process-text text-xs text-[#655255] leading-relaxed mt-auto">仪器结合活性肽成分深入真皮层，重新激活胶原蛋白生长，紧致拉提。</p>
+            </div>
+
+            <div class="process-card bg-white p-6 rounded-2xl border border-[#eadfd5] shadow-sm flex flex-col h-full">
+              <div class="process-number w-12 h-12 rounded-full bg-[#5c1f33] text-[#f5e2c1] border border-[#d8b67b] flex items-center justify-center font-bold text-sm mb-4 shrink-0">
+                STEP 4
+              </div>
+              <div class="min-h-[3.5rem] flex flex-col justify-start mb-2">
+                <h3 class="process-title text-base md:text-lg font-bold text-[#342528] leading-tight">Anti-Inflamed Mask</h3>
+                <p class="text-sm font-semibold text-[#5c1f33] mt-0.5">细胞级退红抗炎修护膜</p>
+              </div>
+              <p class="process-text text-xs text-[#655255] leading-relaxed mt-auto">高效镇静舒缓，锁住深层活性因子，做完即刻展现水光弹润与细腻光泽。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="benefits-2" class="expert-section py-16 px-6 bg-[#fbf5ee]">
+        <div class="section-wrap">
+          <div class="expert-card grid grid-cols-1 md:grid-cols-2 gap-8 bg-[#682439] text-white p-8 md:p-12 rounded-3xl border border-[#d8b67b]/30 shadow-xl">
+            <div class="expert-media flex justify-center items-center">
+              <img src="https://cdn.grapesjs.com/workspaces/cmt3umsom4ik09mn5secd1xa0/assets/7eb89ef0-e7e4-4e7d-877e-71ed33518aa3__7e19557e-c73a-4838-9867-891fd8ba1755.png" alt="Janet Yap 资深护理师" class="w-full max-w-sm h-auto object-cover rounded-2xl border border-[#d8b67b]/40"/>
+            </div>
+
+            <div class="expert-content flex flex-col justify-center gap-4">
+              <div class="expert-eyebrow border border-[#d8b67b]/40 bg-white/10 text-[#f5e2c1] text-xs font-semibold px-4 py-1 rounded-full uppercase tracking-widest w-fit">
+                专家介绍
+              </div>
+              <h2 class="font-display text-2xl md:text-3xl font-bold text-white">
+                MONAS 美学总监 · 亲自一对一操作
+              </h2>
+              <div class="text-lg font-bold text-[#f5e2c1]">
+                — Janet Yap · 20 年美学执业经验
+              </div>
+              <p class="expert-description text-sm text-[#e9d6d9] leading-relaxed">
+                在过去的 20 年美学抗衰经验中，我接触过非常多担心开刀和针剂僵硬的女性。MONAS AESTHETIC 的 <b>Peptides Treatment （肽细胞高能抗衰护理）</b>，核心在于利用活性技术激发自身的胶原蛋白再生，安全、自然、持久，让美由内而外展现。
+              </p>
+
+              <div class="expert-highlights grid grid-cols-1 sm:grid-cols-2 gap-4 my-2">
+                <div class="bg-white/10 p-4 rounded-xl border border-[#d8b67b]/20">
+                  <div class="font-display text-lg font-bold text-[#f5e2c1]">高品质护理体验</div>
+                  <div class="text-xs text-[#e9d6d9] mt-1">坚持专业、卫生、舒适，让每一次护理都值得期待。</div>
+                </div>
+                <div class="bg-white/10 p-4 rounded-xl border border-[#d8b67b]/20">
+                  <div class="font-display text-lg font-bold text-[#f5e2c1]">一对一肌肤分析</div>
+                  <div class="text-xs text-[#e9d6d9] mt-1">根据肤况设计护理重点，而不是千篇一律的标准流程。</div>
+                </div>
+              </div>
+
+              <div class="expert-quote italic text-xs bg-white/5 p-4 rounded-xl border-l-2 border-[#d8b67b] text-[#f5e2c1]">
+                “ MONAS 坚持由美容总监亲自服务，针对不同肌肤状况，提供专业评估与护理建议。让每一位顾客，都能安心享受高品质抗衰护理。”
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ippohk-2" class="testimonials-section py-16 px-6 bg-[#fbf5ee]">
+        <div class="section-wrap">
+          <div class="testimonials-header text-center max-w-3xl mx-auto mb-10 flex flex-col gap-2">
+            <div class="testimonials-eyebrow border border-[#e6d8ca] bg-[#fffaf6] text-[#8f6d72] text-xs font-semibold px-4 py-1 rounded-full uppercase tracking-widest w-fit mx-auto">
+              客户反馈
+            </div>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-[#2f2023]">
+              VIP 顾客好评口碑推荐
+            </h2>
+            <div class="text-sm font-semibold text-[#5c1f33]">
+              ⭐⭐⭐⭐⭐ 4.9 / 5.0 (超过500+ 好评认证)
+            </div>
+          </div>
+
+          <!-- Customer Image Slides Case Studies -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="bg-white p-4 rounded-2xl border border-[#eadfd5] shadow-card">
+              <img src="https://cdn.grapesjs.com/workspaces/cmt3umsom4ik09mn5secd1xa0/assets/d849766a-b2c4-46df-8869-3220a622f376__slide1.PNG" class="w-full h-auto rounded-xl object-cover mb-3" alt="Case 1"/>
+              <p class="text-xs text-[#5f4a4e]"><b class="text-[#5c1f33]">改善亮点：</b> 法令纹深度减淡，苹果肌呈现丰盈饱满感，面部线条明显收紧拉提。</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-[#eadfd5] shadow-card">
+              <img src="https://cdn.grapesjs.com/workspaces/cmt3umsom4ik09mn5secd1xa0/assets/05ca1a67-8b9c-403e-9bf5-a71666795010__slide2.PNG" class="w-full h-auto rounded-xl object-cover mb-3" alt="Case 2"/>
+              <p class="text-xs text-[#5f4a4e]"><b class="text-[#5c1f33]">改善亮点：</b> 下颌线重现清晰轮廓，消除松弛赘肉，全脸展现自然透亮光泽。</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-[#eadfd5] shadow-card">
+              <img src="https://cdn.grapesjs.com/workspaces/cmt3umsom4ik09mn5secd1xa0/assets/152047f4-6006-4055-bb81-5ae04e39211b__slide3.PNG" class="w-full h-auto rounded-xl object-cover mb-3" alt="Case 3"/>
+              <p class="text-xs text-[#5f4a4e]"><b class="text-[#5c1f33]">改善亮点：</b> 改善泪沟与皱纹，面部轮廓自然提升，淡化疲态，重拾年轻光采。</p>
+            </div>
+          </div>
+
+          <!-- Reviews Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <div class="review-card bg-[#fffaf6] p-6 rounded-2xl border border-[#eadfd5] shadow-sm">
+              <div class="review-stars text-[#d8b67b] mb-2">⭐⭐⭐⭐⭐</div>
+              <h4 class="font-bold text-slate-900 text-sm mb-2">“不用打针，脸看起来真的有比较紧！”</h4>
+              <p class="text-xs text-[#655255] italic mb-4">“本身很怕痛，所以一直不敢做医美。结果整体过程很舒服的，做完觉得下颌线明显一点，皮肤也比较紧实，很满意。”</p>
+              <div class="text-xs font-bold text-[#5c1f33]">Amanda Lim，31岁</div>
+            </div>
+
+            <div class="review-card bg-[#fffaf6] p-6 rounded-2xl border border-[#eadfd5] shadow-sm">
+              <div class="review-stars text-[#d8b67b] mb-2">⭐⭐⭐⭐⭐</div>
+              <h4 class="font-bold text-slate-900 text-sm mb-2">“第二天上班，同事问我做了什么。”</h4>
+              <p class="text-xs text-[#655255] italic mb-4">“原本只是想改善脸上的细纹，没想到做完皮肤状态很好，脸看起来比较亮、比较有精神。RM399 来试一次觉得值得。”</p>
+              <div class="text-xs font-bold text-[#5c1f33]">Cindy Tan, 35岁</div>
+            </div>
+
+            <div class="review-card bg-[#fffaf6] p-6 rounded-2xl border border-[#eadfd5] shadow-sm">
+              <div class="review-stars text-[#d8b67b] mb-2">⭐⭐⭐⭐⭐</div>
+              <h4 class="font-bold text-slate-900 text-sm mb-2">“最喜欢的是不会有很刺激的感觉。”</h4>
+              <p class="text-xs text-[#655255] italic mb-4">“第一次做 Peptides Treatment，其实有一点担心。整个过程都很舒服，做完皮肤摸起来滑很多，细纹也没那么明显了。”</p>
+              <div class="text-xs font-bold text-[#5c1f33]">Michelle Lee, 38岁</div>
+            </div>
+
+            <div class="review-card bg-[#fffaf6] p-6 rounded-2xl border border-[#eadfd5] shadow-sm">
+              <div class="review-stars text-[#d8b67b] mb-2">⭐⭐⭐⭐⭐</div>
+              <h4 class="font-bold text-slate-900 text-sm mb-2">“不是那种做完很夸张的效果，反而比较自然。”</h4>
+              <p class="text-xs text-[#655255] italic mb-4">“我比较喜欢自然一点的感觉，做完脸型看起来比较紧致，皮肤也有光泽。过几天看起来状态还是不错。”</p>
+              <div class="text-xs font-bold text-[#5c1f33]">Joanne Wong, 42岁</div>
+            </div>
+
+            <div class="review-card bg-[#fffaf6] p-6 rounded-2xl border border-[#eadfd5] shadow-sm">
+              <div class="review-stars text-[#d8b67b] mb-2">⭐⭐⭐⭐⭐</div>
+              <h4 class="font-bold text-slate-900 text-sm mb-2">“原本以为 RM399 只是普通体验，效果比想象中好。”</h4>
+              <p class="text-xs text-[#655255] italic mb-4">“做之前脸比较松，尤其下巴这里比较明显。做完觉得轮廓比较利落，皮肤也比较紧实，会想再回来做。”</p>
+              <div class="text-xs font-bold text-[#5c1f33]">Stephanie Low, 45岁</div>
+            </div>
+
+            <div class="review-card bg-[#fffaf6] p-6 rounded-2xl border border-[#eadfd5] shadow-sm">
+              <div class="review-stars text-[#d8b67b] mb-2">⭐⭐⭐⭐⭐</div>
+              <h4 class="font-bold text-slate-900 text-sm mb-2">“整个过程很放松，Janet 也很细心。”</h4>
+              <p class="text-xs text-[#655255] italic mb-4">“从清洁到护理都做得很仔细，没有一直推销配套这一点我很喜欢。做完脸感觉比较嫩，气色也比之前好。”</p>
+              <div class="text-xs font-bold text-[#5c1f33]">Rachel Goh, 39岁</div>
+            </div>
+          </div>
+
+          <div class="text-center mt-8 text-xs text-[#8f6d72]">
+            100% 真实客户案例 · 未经虚假修图处理 · 效果因个人体质有所差异
+          </div>
+        </div>
+      </section>
+
+      <section id="ipvs67" class="offer-section bg-gradient-to-br from-[#5c1f33] via-[#4a1728] to-[#35121d] text-white py-16 px-6">
+        <div class="section-wrap max-w-4xl mx-auto">
+          <div class="offer-price-card bg-white/10 rounded-3xl border border-[#d8b67b] p-6 md:p-10 backdrop-blur-md shadow-2xl">
+            
+            <div class="text-center mb-8">
+              <span class="inline-block bg-[#d8b67b] text-[#3c2b2f] text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-3">
+                VIP 肽细胞抗衰体验套餐
+              </span>
+              <h3 class="font-display text-2xl md:text-3xl font-bold text-[#f5e2c1]">
+                套餐内包含以下全套高能价值
+              </h3>
+            </div>
+
+            <!-- Structured Clean Package Table -->
+            <div class="overflow-x-auto mb-8">
+              <table class="package-table">
+                <tbody>
+                  <tr>
+                    <td class="text-sm font-medium text-[#f2dded]">全套 MONAS 肽细胞抗衰护理 (4 Step Peptides Treatment)</td>
+                    <td>RM 880</td>
+                  </tr>
+                  <tr>
+                    <td class="text-sm font-medium text-[#f2dded]">20 年经验美学总监全程亲自一对一操作</td>
+                    <td>无价</td>
+                  </tr>
+                  <tr>
+                    <td class="text-sm font-medium text-[#f2dded]">赠送：AI 深度胶原蛋白精准检测与分析</td>
+                    <td>RM 150</td>
+                  </tr>
+                  <tr>
+                    <td class="text-sm font-medium text-[#f2dded]">赠送：居家肽细胞退红修护面膜体验装 1 份</td>
+                    <td>RM 99</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="text-center border-t border-[#d8b67b]/30 pt-6">
+              <div class="text-sm uppercase tracking-widest text-[#ebd9d1] mb-1">
+                项目总价值 <span class="line-through text-[#d78fa3] font-bold">RM 1,129</span>
+              </div>
+              
+              <div class="text-xs uppercase tracking-widest text-[#f5e2c1] mt-2">
+                VIP 首次体验优惠价
+              </div>
+              <div class="font-display text-5xl md:text-6xl font-bold text-white my-2">
+                RM 399
+              </div>
+
+              <div class="my-6">
+                <a href="https://wa.me/60167314519?text=您好，我想预约%20RM399%20Peptides%20首次体验" target="_blank" class="offer-cta inline-flex items-center justify-center gap-2 bg-[#d78fa3] hover:bg-[#e1a0b2] text-white px-8 py-4 rounded-full text-base font-bold transition-all shadow-lg w-full md:w-auto">
+                  🔥 立刻抢订 RM399 VIP 名额！
+                </a>
+              </div>
+
+              <div class="text-xs text-[#dfc8cd] space-y-1">
+                <p>为了确保每位顾客都由资深美容总监亲自服务，</p>
+                <p class="font-bold text-[#f5e2c1]">MONAS AESTHETIC 每周仅开放 15 位 VIP 首访名额。</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq-section py-16 px-6 bg-[#fbf5ee]">
+        <div class="section-wrap max-w-4xl mx-auto">
+          <div class="faq-header text-center mb-10 flex flex-col gap-2">
+            <div class="faq-eyebrow border border-[#e6d8ca] bg-[#fffaf6] text-[#8f6d72] text-xs font-semibold px-4 py-1 rounded-full uppercase tracking-widest w-fit mx-auto">
+              FAQ
+            </div>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-[#2f2023]">
+              常见问题
+            </h2>
+          </div>
+
+          <div class="faq-list space-y-4">
+            <div class="faq-item bg-white rounded-2xl border border-[#e8d1d6] overflow-hidden shadow-sm">
+              <button type="button" class="faq-button flex items-center justify-between w-full p-5 text-left font-semibold text-[#352629]">
+                <span>1. Peptides Treatment 适合什么年龄层？</span>
+                <span class="faq-plus text-2xl font-light text-[#c98f9f] transition-transform">+</span>
+              </button>
+              <div class="faq-content text-sm leading-relaxed">
+                一般 30 岁以上开始关注初老、35 岁以上明显感觉细纹与松弛者都很适合。重点不只是年龄，而是肌肤是否已经出现干燥、暗沉、纹路与稳定度下降。
+              </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-[#e8d1d6] overflow-hidden shadow-sm">
+              <button type="button" class="faq-button flex items-center justify-between w-full p-5 text-left font-semibold text-[#352629]">
+                <span>2. 这是侵入式疗程吗？会痛吗？</span>
+                <span class="faq-plus text-2xl font-light text-[#c98f9f] transition-transform">+</span>
+              </button>
+              <div class="faq-content text-sm leading-relaxed">
+                这是非侵入式护理，整体以温和修护为主。大多数顾客会觉得过程舒适，不需要恢复期，更适合想自然改善、不想承受强刺激的人。
+              </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-[#e8d1d6] overflow-hidden shadow-sm">
+              <button type="button" class="faq-button flex items-center justify-between w-full p-5 text-left font-semibold text-[#352629]">
+                <span>3. 一次护理后会看到什么变化？</span>
+                <span class="faq-plus text-2xl font-light text-[#c98f9f] transition-transform">+</span>
+              </button>
+              <div class="faq-content text-sm leading-relaxed">
+                通常会先感受到肌肤更柔软、细致、透亮，上妆更服帖，整体看起来更有精神。若要长期管理细纹与松弛，建议按肤况安排周期护理。
+              </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-[#e8d1d6] overflow-hidden shadow-sm">
+              <button type="button" class="faq-button flex items-center justify-between w-full p-5 text-left font-semibold text-[#352629]">
+                <span>4. 敏感肌可以做吗？</span>
+                <span class="faq-plus text-2xl font-light text-[#c98f9f] transition-transform">+</span>
+              </button>
+              <div class="faq-content text-sm leading-relaxed">
+                如果肌肤偏敏感，建议预约前先说明目前肤况。护理前会先做评估，必要时调整步骤与节奏，以温和稳定为优先。
+              </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-[#e8d1d6] overflow-hidden shadow-sm">
+              <button type="button" class="faq-button flex items-center justify-between w-full p-5 text-left font-semibold text-[#352629]">
+                <span>5. 整个护理大概需要多久？</span>
+                <span class="faq-plus text-2xl font-light text-[#c98f9f] transition-transform">+</span>
+              </button>
+              <div class="faq-content text-sm leading-relaxed">
+                根据现场肤况与步骤安排，通常需预留约 60–90 分钟，建议不要赶时间，让护理过程更完整。
+              </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-[#e8d1d6] overflow-hidden shadow-sm">
+              <button type="button" class="faq-button flex items-center justify-between w-full p-5 text-left font-semibold text-[#352629]">
+                <span>6. 护理后需要注意什么？</span>
+                <span class="faq-plus text-2xl font-light text-[#c98f9f] transition-transform">+</span>
+              </button>
+              <div class="faq-content text-sm leading-relaxed">
+                护理后请加强保湿与防晒，避免同日叠加强刺激性去角质或酸类保养，让肌肤有更稳定的修护空间。
+              </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-[#e8d1d6] overflow-hidden shadow-sm">
+              <button type="button" class="faq-button flex items-center justify-between w-full p-5 text-left font-semibold text-[#352629]">
+                <span>7. 如何预约 RM399 首次体验？</span>
+                <span class="faq-plus text-2xl font-light text-[#c98f9f] transition-transform">+</span>
+              </button>
+              <div class="faq-content text-sm leading-relaxed">
+                点击页面中的 WhatsApp 按钮即可直接联系预约。建议提前预留理想日期与时段，以免热门时间额满。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta-section py-12 px-6 bg-[#fbf5ee]">
+        <div class="section-wrap">
+          <div class="final-cta-card bg-gradient-to-r from-[#5c1f33] to-[#7a2843] text-white p-8 md:p-12 rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="final-cta-text space-y-2 text-center md:text-left">
+              <div class="final-cta-eyebrow border border-[#d8b67b]/30 bg-white/10 text-[#f5e2c1] text-xs font-semibold px-4 py-1 rounded-full uppercase tracking-widest w-fit mx-auto md:mx-0">
+                现在开始
+              </div>
+              <h2 class="font-display text-3xl md:text-4xl font-bold">
+                别让疲态，定义你的年龄。
+              </h2>
+              <p class="text-sm md:text-base text-[#f0dfe2]">
+                从改善细节开始，让脸部线条更精致，状态更年轻自然。
+              </p>
+            </div>
+
+            <a href="https://wa.me/60167314519?text=您好，我想预约今天的%20Peptides%20抗老护理" target="_blank" class="final-cta-button inline-flex items-center gap-3 bg-[#d78fa3] hover:bg-[#e1a0b2] text-white px-8 py-4 rounded-full font-bold transition-all shadow-md whitespace-nowrap">
+              <img src="https://api.iconify.design/lucide-calendar-heart.svg?color=white" class="w-5 h-5" alt="Calendar"/>
+              立即预约｜开启你的年轻蜕变
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="i9b0zb" class="footer bg-[#2a191d] text-[#f6ede8] pt-12 pb-24 border-t border-[#5c1f33]">
+      <div id="irgy1m" class="section-wrap footer-container grid grid-cols-1 md:grid-cols-3 gap-8 px-6">
+        <div class="footer-brand-column space-y-3">
+          <div class="footer-brand flex items-center gap-3">
+            <div class="footer-brand-text flex flex-col">
+              <span class="font-display text-2xl font-bold text-white">Monas Aesthetic</span>
+              <span class="text-xs text-[#8f6d72] tracking-widest uppercase">专业熟龄肌抗老护理</span>
+            </div>
+          </div>
+          <p class="text-xs text-[#c2b0b4] leading-relaxed">
+            专注熟龄肌护理，以温和、专业、有节奏的方式，帮助你面对细纹、松弛、暗沉与缺水问题。
+          </p>
+        </div>
+
+        <div class="footer-links-column space-y-3">
+          <div class="text-sm font-bold text-[#f5e2c1] uppercase tracking-wider">快速导航</div>
+          <div class="footer-links flex flex-col gap-2 text-xs text-[#c2b0b4]">
+            <a href="#ippohk-2" class="hover:text-white transition-colors">疗程优势</a>
+            <a href="#process" class="hover:text-white transition-colors">护理流程</a>
+            <a href="#benefits-2" class="hover:text-white transition-colors">专家介绍</a>
+            <a href="#faq" class="hover:text-white transition-colors">常见问题</a>
+            <a href="#iggxk" class="hover:text-white transition-colors">返回首页</a>
+          </div>
+        </div>
+
+        <div class="footer-contact-column space-y-3">
+          <div class="text-sm font-bold text-[#f5e2c1] uppercase tracking-wider">联系预约</div>
+          <div class="text-xs text-[#c2b0b4] space-y-2">
+            <a href="https://wa.me/60167314519" target="_blank" class="flex items-center gap-2 hover:text-white">
+              <img src="https://api.iconify.design/lucide-message-circle.svg?color=%23f1d7a6" class="w-4 h-4" alt="WhatsApp"/>
+              WhatsApp: +60 16-731 4519
+            </a>
+            <a href="tel:+60167314519" class="flex items-center gap-2 hover:text-white">
+              <img src="https://api.iconify.design/lucide-phone.svg?color=%23f1d7a6" class="w-4 h-4" alt="Phone"/>
+              +60 16-731 4519
+            </a>
+            <a href="https://www.google.com/maps/place/Monas+Aesthetic/data=!4m2!3m1!1s0x0:0xf393e74eb1540953" target="_blank" class="block hover:text-white leading-relaxed">
+              📍 No 4, Jalan Pusat Perniagaan Falim 4, Pusat Perniagaan Falim, 30200 Ipoh Perak
+            </a>
+            <div class="flex items-center gap-4 pt-2">
+              <a href="https://www.facebook.com/p/MONAS-Aesthetic-61583541834485/" target="_blank" class="flex items-center gap-1.5 hover:text-white">
+                <img src="https://cdn.grapesjs.com/workspaces/cmt3umsom4ik09mn5secd1xa0/assets/f3c66d2f-982d-43f6-9bb4-9992d6d959a0__facebook-logosu.png" class="w-5 h-5 rounded-full" alt="FB"/>
+                Facebook
+              </a>
+              <a href="https://www.instagram.com/monas_aesthetic/" target="_blank" class="flex items-center gap-1.5 hover:text-white">
+                <img src="https://cdn.grapesjs.com/workspaces/cmt3umsom4ik09mn5secd1xa0/assets/17ab224e-454a-4267-ab25-816239c73153__instagramicon.png" class="w-5 h-5 rounded-full" alt="IG"/>
+                Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-[#3c252a] mt-8 pt-6 text-center text-[11px] text-[#8f6d72]">
+        Monas Aesthetic © 2026 Peptides Lift. All rights reserved.
+      </div>
+    </footer>
+
+    <!-- Fixed Floating WhatsApp Button for Mobile conversion -->
+    <a href="https://wa.me/60167314519?text=您好，我想预约%20RM399%20Peptides%20首次体验" target="_blank" class="sticky-whatsapp-button text-xs sm:text-sm">
+      <img src="https://api.iconify.design/lucide-message-circle.svg?color=white" class="w-5 h-5" alt="WhatsApp"/>
+      WhatsApp 立即预约
+    </a>
+
+  </div>
+
+  <script>
+    // FAQ Accordion Handler
+    document.querySelectorAll('.faq-item button').forEach(function(button) {
+      button.addEventListener('click', function() {
+        var parent = this.parentElement;
+        var isActive = parent.classList.contains('active');
+        
+        // Close all other FAQs
+        document.querySelectorAll('.faq-item').forEach(function(item) {
+          item.classList.remove('active');
+        });
+
+        // Toggle clicked FAQ
+        if (!isActive) {
+          parent.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
